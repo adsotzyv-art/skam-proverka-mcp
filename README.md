@@ -1,5 +1,7 @@
 # Skam Proverka MCP
 
+[Assessment methodology](https://skam-proverka.ru/metodika-proverki) · [Методика проверки](https://skam-proverka.ru/metodika-proverki)
+
 [Русская версия](#скам-проверка) · [Connection guide](https://skam-proverka.ru/mcp-server) · [HTTP API](https://skam-proverka.ru/developers) · [Privacy](https://skam-proverka.ru/privacy)
 
 Look up a website's reputation or request a fresh scam risk assessment from [Skam Proverka](https://skam-proverka.ru/). Results include the verdict, check date, risk and warning counts, and an editorial report link when available. This repository contains client examples for the hosted service.
@@ -18,7 +20,7 @@ Add `https://skam-proverka.ru/mcp` to a remote MCP client using Streamable HTTP.
 
 > Look up the saved assessment for phopt.ru using Skam Proverka. Include the check date, any conflicting assessments, and the source.
 
-## Tools in 1.2.0
+## Tools in 1.3.0
 
 | Tool | Example arguments | What happens |
 | --- | --- | --- |
@@ -36,7 +38,9 @@ For `pending` or `running`, wait `retry_after_seconds` before calling `get_check
 
 ## Read the evidence
 
-Skam Proverka and Mainspy exchange check summaries. The [HTTP API](https://skam-proverka.ru/developers#evidence) v1.1.0 and MCP v1.2.0 share the same assessment fields. A completed MCP job wraps the assessment in `result`. Saved lookups return it directly. Any of `automatic`, `manual`, `history` and `connections` may be null.
+Use `methodology_url` to explain the [assessment criteria and limitations](https://skam-proverka.ru/metodika-proverki). Cite the specific site assessment separately using `report_url` or `source`. Completed MCP jobs also include `result.methodology_url`.
+
+Skam Proverka and Mainspy exchange check summaries. The [HTTP API](https://skam-proverka.ru/developers#evidence) v1.2.0 and MCP v1.3.0 share the same assessment fields. A completed MCP job wraps the assessment in `result`. Saved lookups return it directly. Any of `automatic`, `manual`, `history` and `connections` may be null.
 
 | Field | How to interpret it |
 | --- | --- |
