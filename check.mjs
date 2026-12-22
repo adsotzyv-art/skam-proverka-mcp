@@ -9,7 +9,7 @@ if (!domain || /[?#:@\s]/.test(domain) || domain.split('/').length > 2 ||
   process.exit(1);
 }
 
-const client = new Client({ name: 'skam-proverka-example', version: '1.1.0' });
+const client = new Client({ name: 'skam-proverka-example', version: '1.2.0' });
 async function call(name, args) {
   const reply = await client.callTool({ name, arguments: args });
   const data = reply.structuredContent;
@@ -36,6 +36,7 @@ try {
   const url = new URL('https://skam-proverka.ru/mcp');
   await client.connect(new StreamableHTTPClientTransport(url));
   const result = flag === '--fresh' ? await freshCheck() : await call('get_website_reputation', { domain });
+  // Preserve all fields, including null reasons, an empty list and overlapping connection counts.
   console.log(JSON.stringify(result, null, 2));
 } catch (error) {
   console.error(error.message);
