@@ -2,7 +2,7 @@
 
 [Русская версия](#скам-проверка) · [Connection guide](https://skam-proverka.ru/mcp-server) · [HTTP API](https://skam-proverka.ru/developers)
 
-Look up a website's saved reputation assessment from [Skam Proverka](https://skam-proverka.ru/). The hosted MCP server returns a verdict, dates, risk and warning counts, and a link to an editorial report when available. This repository contains client examples for the hosted service.
+Look up a website's saved reputation assessment from [Skam Proverka](https://skam-proverka.ru/). The hosted MCP server returns a verdict, dates, risk and warning counts, and a link to an editorial report when available. This repository holds client examples for the hosted service.
 
 | Setting | Value |
 | --- | --- |
@@ -14,7 +14,7 @@ Look up a website's saved reputation assessment from [Skam Proverka](https://ska
 
 ## Connect
 
-In a client that supports remote MCP, add the server URL above without a trailing slash. In a browser the URL opens the setup guide. For Cursor, merge [mcp.json](mcp.json) into your project's `.cursor/mcp.json` under `mcpServers`. Preserve existing entries.
+In a client that supports remote MCP, add the server URL above without a trailing slash. In a browser the URL opens the setup guide. For Cursor, merge [mcp.json](mcp.json) into your project's `.cursor/mcp.json` under `mcpServers`. Keep the existing entries.
 
 ```json
 {
@@ -32,7 +32,7 @@ Try asking your agent:
 
 ## Call the tool
 
-Pass one public domain, hosted subdomain or supported profile. Omit the scheme, credentials, query string and private links.
+Pass one public domain, hosted subdomain or supported profile. Leave out the scheme, credentials, query string and private links.
 
 ```json
 {"domain":"phopt.ru"}
@@ -55,16 +55,16 @@ The example sends the supplied domain to skam-proverka.ru. The service reads sto
 
 ## Скам-проверка
 
-Удалённый MCP-сервер позволяет узнать, что показала последняя проверка сайта на мошенничество. В этом репозитории собраны примеры подключения к работающему сервису. Код движка и база проверок в него не входят.
+Удалённый MCP-сервер показывает результат последней проверки сайта на мошенничество. В этом репозитории собраны примеры подключения к работающему сервису. Код движка и база проверок в него не входят.
 
 1. Добавьте в клиент адрес `https://skam-proverka.ru/mcp`. Выберите Streamable HTTP без авторизации.
-2. Убедитесь, что появился инструмент `get_website_reputation`. В Cursor можно использовать [пример конфигурации](mcp.json).
+2. Проверьте, что появился инструмент `get_website_reputation`. В Cursor подойдёт [пример конфигурации](mcp.json).
 3. Попросите агента проверить домен. Например, «Узнай через Скам-проверку, можно ли доверять phopt.ru. Укажи дату, замечания и ссылку на источник».
 
 Передавайте только публичный домен, поддомен или поддерживаемый профиль, например `mysteryray.taplink.ws` или `taplink.cc/shop`. Не передавайте пароли, токены и личные ссылки.
 
-Сервис читает сохранённые результаты. Ручная оценка имеет приоритет. Если она расходится с автоматической, полезно показать обе и их даты. Признак `stale: true` означает, что автоматической проверке больше семи дней. При ответе `unknown` данных для вывода нет. Отсутствие замечаний не гарантирует безопасность.
+Сервис читает сохранённые результаты. Новую проверку он не запускает. Ручная оценка имеет приоритет. Если она расходится с автоматической, полезно показать обе и их даты. Признак `stale: true` означает, что автоматической проверке больше семи дней. Ответ `unknown` говорит, что данных для вывода нет. Отсутствие замечаний не гарантирует безопасность.
 
-Общий лимит MCP и API — 30 запросов в минуту с одного IP. При ошибке 429 подождите минуту.
+MCP и API делят один лимит — 30 запросов в минуту с одного IP. При ошибке 429 подождите минуту.
 
 [Подключение в ChatGPT, Claude и Cursor](https://skam-proverka.ru/mcp-server) · [Справочник вердиктов](https://skam-proverka.ru/developers) · [Проверить сайт заново](https://skam-proverka.ru/) · [Обратная связь](https://skam-proverka.ru/svyaz)
